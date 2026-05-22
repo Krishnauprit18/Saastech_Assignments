@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://ofbiz.apache.org/Widget-Form" xsi:schemaLocation="http://ofbiz.apache.org/Widget-Form http://ofbiz.apache.org/dtds/widget-form.xsd">
+
+    <form name="CreateAcademicPartyGroup" type="single" target="createRelationshipmgrPartyGroup">
+        <field name="groupName" title="${uiLabelMap.RelationshipmgrGroupName}"><text size="50" maxlength="100"/></field>
+        <field name="comments" title="${uiLabelMap.RelationshipmgrNotes}"><text size="60" maxlength="255"/></field>
+        <field name="partyTypeId"><hidden value="PARTY_GROUP"/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonAdd}"><submit button-type="button"/></field>
+    </form>
+
+    <form name="CreateAcademicPerson" type="single" target="createRelationshipmgrPerson">
+        <field name="firstName" title="${uiLabelMap.CommonFirstName}"><text size="30" maxlength="60"/></field>
+        <field name="lastName" title="${uiLabelMap.CommonLastName}"><text size="30" maxlength="60"/></field>
+        <field name="gender" title="${uiLabelMap.PartyGender}">
+            <drop-down allow-empty="true">
+                <option key="M" description="Male"/>
+                <option key="F" description="Female"/>
+                <option key="U" description="Unknown"/>
+            </drop-down>
+        </field>
+        <field name="submitButton" title="${uiLabelMap.CommonAdd}"><submit button-type="button"/></field>
+    </form>
+
+    <form name="CreateAcademicRelationship" type="single" target="createRelationshipmgrPartyRelationship">
+        <field name="partyIdFrom" title="${uiLabelMap.RelationshipmgrFromParty}">
+            <drop-down allow-empty="false" current-description="">
+                <entity-options description="${partyId}" key-field-name="partyId" entity-name="PartyNameView">
+                    <entity-order-by field-name="partyId"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field name="partyIdTo" title="${uiLabelMap.RelationshipmgrToParty}">
+            <drop-down allow-empty="false" current-description="">
+                <entity-options description="${partyId}" key-field-name="partyId" entity-name="PartyNameView">
+                    <entity-order-by field-name="partyId"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field name="partyRelationshipTypeId" title="${uiLabelMap.RelationshipmgrRelationshipType}">
+            <drop-down allow-empty="false">
+                <option key="RM_DEPT_COLLEGE" description="Department belongs to College"/>
+                <option key="RM_STUDENT_OF_DEPT" description="Student belongs to Department"/>
+                <option key="RM_STAFF_DEPT" description="Teaching Staff belongs to Department"/>
+            </drop-down>
+        </field>
+        <field name="roleTypeIdFrom" title="${uiLabelMap.RelationshipmgrFromRole}">
+            <drop-down allow-empty="false">
+                <option key="RM_DEPARTMENT" description="Department"/>
+                <option key="RM_STUDENT" description="Student"/>
+                <option key="RM_TCH_STAFF" description="Teaching Staff"/>
+            </drop-down>
+        </field>
+        <field name="roleTypeIdTo" title="${uiLabelMap.RelationshipmgrToRole}">
+            <drop-down allow-empty="false">
+                <option key="RM_COLLEGE" description="College"/>
+                <option key="RM_DEPARTMENT" description="Department"/>
+            </drop-down>
+        </field>
+        <field name="submitButton" title="${uiLabelMap.CommonAdd}"><submit button-type="button"/></field>
+    </form>
+
+    <form name="CreateAcademicEmail" type="single" target="createRelationshipmgrEmail">
+        <field name="partyId" title="${uiLabelMap.CommonPartyId}">
+            <drop-down allow-empty="false" current-description="">
+                <entity-options description="${partyId}" key-field-name="partyId" entity-name="PartyNameView">
+                    <entity-order-by field-name="partyId"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field name="emailAddress" title="${uiLabelMap.PartyEmailAddress}"><text size="50" maxlength="255"/></field>
+        <field name="contactMechPurposeTypeId" title="${uiLabelMap.PartyContactPurposeType}">
+            <drop-down allow-empty="false">
+                <option key="PRIMARY_EMAIL" description="Primary Email"/>
+                <option key="OTHER_EMAIL" description="Other Email"/>
+            </drop-down>
+        </field>
+        <field name="submitButton" title="${uiLabelMap.CommonAdd}"><submit button-type="button"/></field>
+    </form>
+
+    <form name="CreateAcademicPhone" type="single" target="createRelationshipmgrPhone">
+        <field name="partyId" title="${uiLabelMap.CommonPartyId}">
+            <drop-down allow-empty="false" current-description="">
+                <entity-options description="${partyId}" key-field-name="partyId" entity-name="PartyNameView">
+                    <entity-order-by field-name="partyId"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field name="countryCode" title="${uiLabelMap.CommonCountryCode}"><text size="6" maxlength="10"/></field>
+        <field name="areaCode" title="${uiLabelMap.CommonAreaCode}"><text size="8" maxlength="10"/></field>
+        <field name="contactNumber" title="${uiLabelMap.CommonPhoneNumber}"><text size="20" maxlength="60"/></field>
+        <field name="contactMechPurposeTypeId" title="${uiLabelMap.PartyContactPurposeType}">
+            <drop-down allow-empty="false">
+                <option key="PRIMARY_PHONE" description="Primary Phone"/>
+                <option key="PHONE_MOBILE" description="Mobile"/>
+                <option key="PHONE_WORK" description="Work"/>
+            </drop-down>
+        </field>
+        <field name="submitButton" title="${uiLabelMap.CommonAdd}"><submit button-type="button"/></field>
+    </form>
+
+    <form name="CreateAcademicAddress" type="single" target="createRelationshipmgrAddress">
+        <field name="partyId" title="${uiLabelMap.CommonPartyId}">
+            <drop-down allow-empty="false" current-description="">
+                <entity-options description="${partyId}" key-field-name="partyId" entity-name="PartyNameView">
+                    <entity-order-by field-name="partyId"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field name="address1" title="${uiLabelMap.CommonAddress1}"><text size="60" maxlength="255"/></field>
+        <field name="city" title="${uiLabelMap.CommonCity}"><text size="30" maxlength="60"/></field>
+        <field name="postalCode" title="${uiLabelMap.CommonPostalCode}"><text size="20" maxlength="20"/></field>
+        <field name="countryGeoId" title="${uiLabelMap.CommonCountry}"><text size="12" maxlength="20"/></field>
+        <field name="contactMechPurposeTypeId" title="${uiLabelMap.PartyContactPurposeType}">
+            <drop-down allow-empty="false">
+                <option key="PRIMARY_LOCATION" description="Primary Address"/>
+                <option key="GENERAL_LOCATION" description="General Address"/>
+            </drop-down>
+        </field>
+        <field name="submitButton" title="${uiLabelMap.CommonAdd}"><submit button-type="button"/></field>
+    </form>
+
+    <form name="FindAcademicParty" type="single" target="AcademicParty" default-entity-name="PartyNameView">
+        <field name="noConditionFind"><hidden value="Y"/></field>
+        <field name="partyId" title="${uiLabelMap.CommonPartyId}"><text-find/></field>
+        <field name="groupName" title="${uiLabelMap.RelationshipmgrGroupName}"><text-find/></field>
+        <field name="firstName" title="${uiLabelMap.CommonFirstName}"><text-find/></field>
+        <field name="lastName" title="${uiLabelMap.CommonLastName}"><text-find/></field>
+        <field name="partyTypeId" title="${uiLabelMap.CommonType}">
+            <drop-down allow-empty="true">
+                <option key="PERSON" description="Person"/>
+                <option key="PARTY_GROUP" description="Party Group"/>
+            </drop-down>
+        </field>
+        <field name="searchButton" title="${uiLabelMap.CommonFind}" widget-style="smallSubmit"><submit button-type="button" image-location="/images/icons/magnifier.png"/></field>
+    </form>
+
+    <form name="ListAcademicParty" type="list" list-name="listIt" paginate-target="AcademicParty" default-entity-name="PartyNameView" separate-columns="true"
+          odd-row-style="alternate-row" header-row-style="header-row-2" default-table-style="basic-table hover-bar">
+        <actions>
+            <service service-name="performFind" result-map="result" result-map-list="listIt">
+                <field-map field-name="inputFields" from-field="relationshipmgrPartyCtx"/>
+                <field-map field-name="entityName" value="PartyNameView"/>
+                <field-map field-name="orderBy" from-field="parameters.sortField"/>
+                <field-map field-name="viewIndex" from-field="viewIndex"/>
+                <field-map field-name="viewSize" from-field="viewSize"/>
+            </service>
+        </actions>
+        <field name="partyId" title="${uiLabelMap.CommonPartyId}"><display/></field>
+        <field name="partyTypeId" title="${uiLabelMap.CommonType}"><display/></field>
+        <field name="groupName" title="${uiLabelMap.RelationshipmgrGroupName}"><display/></field>
+        <field name="firstName" title="${uiLabelMap.CommonFirstName}"><display/></field>
+        <field name="lastName" title="${uiLabelMap.CommonLastName}"><display/></field>
+    </form>
+
+    <form name="FindAcademicRelationship" type="single" target="AcademicRelationship" default-entity-name="PartyRelationship">
+        <field name="noConditionFind"><hidden value="Y"/></field>
+        <field name="partyIdFrom" title="${uiLabelMap.RelationshipmgrFromParty}"><text-find/></field>
+        <field name="partyIdTo" title="${uiLabelMap.RelationshipmgrToParty}"><text-find/></field>
+        <field name="partyRelationshipTypeId" title="${uiLabelMap.RelationshipmgrRelationshipType}">
+            <drop-down allow-empty="true">
+                <option key="RM_DEPT_COLLEGE" description="Department belongs to College"/>
+                <option key="RM_STUDENT_OF_DEPT" description="Student belongs to Department"/>
+                <option key="RM_STAFF_DEPT" description="Teaching Staff belongs to Department"/>
+            </drop-down>
+        </field>
+        <field name="searchButton" title="${uiLabelMap.CommonFind}" widget-style="smallSubmit"><submit button-type="button" image-location="/images/icons/magnifier.png"/></field>
+    </form>
+
+    <form name="ListAcademicRelationship" type="list" list-name="listIt" paginate-target="AcademicRelationship" default-entity-name="PartyRelationship" separate-columns="true"
+          odd-row-style="alternate-row" header-row-style="header-row-2" default-table-style="basic-table hover-bar">
+        <actions>
+            <service service-name="performFind" result-map="result" result-map-list="listIt">
+                <field-map field-name="inputFields" from-field="relationshipmgrRelCtx"/>
+                <field-map field-name="entityName" value="PartyRelationship"/>
+                <field-map field-name="orderBy" from-field="parameters.sortField"/>
+                <field-map field-name="viewIndex" from-field="viewIndex"/>
+                <field-map field-name="viewSize" from-field="viewSize"/>
+            </service>
+        </actions>
+        <field name="partyIdFrom" title="${uiLabelMap.RelationshipmgrFromParty}"><display/></field>
+        <field name="roleTypeIdFrom" title="${uiLabelMap.RelationshipmgrFromRole}"><display/></field>
+        <field name="partyIdTo" title="${uiLabelMap.RelationshipmgrToParty}"><display/></field>
+        <field name="roleTypeIdTo" title="${uiLabelMap.RelationshipmgrToRole}"><display/></field>
+        <field name="partyRelationshipTypeId" title="${uiLabelMap.RelationshipmgrRelationshipType}"><display/></field>
+        <field name="fromDate" title="${uiLabelMap.CommonFromDate}"><display/></field>
+        <field name="thruDate" title="${uiLabelMap.CommonThruDate}"><display/></field>
+    </form>
+
+    <form name="FindAcademicContact" type="single" target="AcademicContact" default-entity-name="PartyContactDetailByPurpose">
+        <field name="noConditionFind"><hidden value="Y"/></field>
+        <field name="partyId" title="${uiLabelMap.CommonPartyId}"><text-find/></field>
+        <field name="contactMechPurposeTypeId" title="${uiLabelMap.PartyContactPurposeType}">
+            <drop-down allow-empty="true" current-description="">
+                <entity-options description="${description}" key-field-name="contactMechPurposeTypeId" entity-name="ContactMechPurposeType">
+                    <entity-order-by field-name="description"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field name="searchButton" title="${uiLabelMap.CommonFind}" widget-style="smallSubmit"><submit button-type="button" image-location="/images/icons/magnifier.png"/></field>
+    </form>
+
+    <form name="ListAcademicContact" type="list" list-name="listIt" paginate-target="AcademicContact" default-entity-name="PartyContactDetailByPurpose" separate-columns="true"
+          odd-row-style="alternate-row" header-row-style="header-row-2" default-table-style="basic-table hover-bar">
+        <actions>
+            <service service-name="performFind" result-map="result" result-map-list="listIt">
+                <field-map field-name="inputFields" from-field="relationshipmgrContactCtx"/>
+                <field-map field-name="entityName" value="PartyContactDetailByPurpose"/>
+                <field-map field-name="orderBy" from-field="parameters.sortField"/>
+                <field-map field-name="viewIndex" from-field="viewIndex"/>
+                <field-map field-name="viewSize" from-field="viewSize"/>
+            </service>
+        </actions>
+        <field name="partyId" title="${uiLabelMap.CommonPartyId}"><display/></field>
+        <field name="contactMechId" title="${uiLabelMap.CommonContactMechId}"><display/></field>
+        <field name="contactMechTypeId" title="${uiLabelMap.PartyContactType}"><display/></field>
+        <field name="contactMechPurposeTypeId" title="${uiLabelMap.PartyContactPurposeType}"><display/></field>
+        <field name="infoString" title="${uiLabelMap.CommonInformation}"><display/></field>
+        <field name="fromDate" title="${uiLabelMap.CommonFromDate}"><display/></field>
+        <field name="thruDate" title="${uiLabelMap.CommonThruDate}"><display/></field>
+    </form>
+
+</forms>

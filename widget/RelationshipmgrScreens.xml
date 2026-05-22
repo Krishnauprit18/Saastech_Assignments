@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+<screens xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://ofbiz.apache.org/Widget-Screen" xsi:schemaLocation="http://ofbiz.apache.org/Widget-Screen http://ofbiz.apache.org/dtds/widget-screen.xsd">
+
+    <screen name="main">
+        <section>
+            <actions>
+                <set field="headerItem" value="main"/>
+                <set field="titleProperty" value="RelationshipmgrMainTitle"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="RelationshipmgrCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.RelationshipmgrWelcomeTitle}">
+                            <label text="${uiLabelMap.RelationshipmgrWelcomeLine1}"/>
+                            <label text="${uiLabelMap.RelationshipmgrWelcomeLine2}"/>
+                            <label text="${uiLabelMap.RelationshipmgrWelcomeLine3}"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+
+    <screen name="AcademicParty">
+        <section>
+            <actions>
+                <set field="headerItem" value="academicParty"/>
+                <set field="titleProperty" value="RelationshipmgrPartyTitle"/>
+                <set field="relationshipmgrPartyCtx" from-field="parameters"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="RelationshipmgrCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.RelationshipmgrCreateCollegeDept}">
+                            <include-form name="CreateAcademicPartyGroup" location="component://relationshipmgr/widget/RelationshipmgrForms.xml"/>
+                        </screenlet>
+                        <screenlet title="${uiLabelMap.RelationshipmgrCreateStudentStaff}">
+                            <include-form name="CreateAcademicPerson" location="component://relationshipmgr/widget/RelationshipmgrForms.xml"/>
+                        </screenlet>
+                        <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
+                            <decorator-section name="search-options">
+                                <include-form name="FindAcademicParty" location="component://relationshipmgr/widget/RelationshipmgrForms.xml"/>
+                            </decorator-section>
+                            <decorator-section name="search-results">
+                                <include-form name="ListAcademicParty" location="component://relationshipmgr/widget/RelationshipmgrForms.xml"/>
+                            </decorator-section>
+                        </decorator-screen>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+
+    <screen name="AcademicRelationship">
+        <section>
+            <actions>
+                <set field="headerItem" value="academicRelationship"/>
+                <set field="titleProperty" value="RelationshipmgrRelationshipTitle"/>
+                <set field="relationshipmgrRelCtx" from-field="parameters"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="RelationshipmgrCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.RelationshipmgrCreateRelationship}">
+                            <include-form name="CreateAcademicRelationship" location="component://relationshipmgr/widget/RelationshipmgrForms.xml"/>
+                        </screenlet>
+                        <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
+                            <decorator-section name="search-options">
+                                <include-form name="FindAcademicRelationship" location="component://relationshipmgr/widget/RelationshipmgrForms.xml"/>
+                            </decorator-section>
+                            <decorator-section name="search-results">
+                                <include-form name="ListAcademicRelationship" location="component://relationshipmgr/widget/RelationshipmgrForms.xml"/>
+                            </decorator-section>
+                        </decorator-screen>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+
+    <screen name="AcademicContact">
+        <section>
+            <actions>
+                <set field="headerItem" value="academicContact"/>
+                <set field="titleProperty" value="RelationshipmgrContactTitle"/>
+                <set field="relationshipmgrContactCtx" from-field="parameters"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="RelationshipmgrCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.RelationshipmgrCreateEmail}">
+                            <include-form name="CreateAcademicEmail" location="component://relationshipmgr/widget/RelationshipmgrForms.xml"/>
+                        </screenlet>
+                        <screenlet title="${uiLabelMap.RelationshipmgrCreatePhone}">
+                            <include-form name="CreateAcademicPhone" location="component://relationshipmgr/widget/RelationshipmgrForms.xml"/>
+                        </screenlet>
+                        <screenlet title="${uiLabelMap.RelationshipmgrCreateAddress}">
+                            <include-form name="CreateAcademicAddress" location="component://relationshipmgr/widget/RelationshipmgrForms.xml"/>
+                        </screenlet>
+                        <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
+                            <decorator-section name="search-options">
+                                <include-form name="FindAcademicContact" location="component://relationshipmgr/widget/RelationshipmgrForms.xml"/>
+                            </decorator-section>
+                            <decorator-section name="search-results">
+                                <include-form name="ListAcademicContact" location="component://relationshipmgr/widget/RelationshipmgrForms.xml"/>
+                            </decorator-section>
+                        </decorator-screen>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+
+</screens>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+<entity-engine-xml>
+    <!-- Colleges and departments -->
+    <Party partyId="REL_COLLEGE_001" partyTypeId="PARTY_GROUP" statusId="PARTY_ENABLED"/>
+    <PartyGroup partyId="REL_COLLEGE_001" groupName="Greenfield College of Science" comments="Sample college from real academic scenario"/>
+
+    <Party partyId="REL_DEPT_CSE" partyTypeId="PARTY_GROUP" statusId="PARTY_ENABLED"/>
+    <PartyGroup partyId="REL_DEPT_CSE" groupName="Department of Computer Science" comments="CSE department"/>
+
+    <Party partyId="REL_DEPT_MATH" partyTypeId="PARTY_GROUP" statusId="PARTY_ENABLED"/>
+    <PartyGroup partyId="REL_DEPT_MATH" groupName="Department of Mathematics" comments="Math department"/>
+
+    <!-- Students and teaching staff -->
+    <Party partyId="REL_STU_001" partyTypeId="PERSON" statusId="PARTY_ENABLED"/>
+    <Person partyId="REL_STU_001" firstName="Ananya" lastName="Singh" gender="F"/>
+
+    <Party partyId="REL_STU_002" partyTypeId="PERSON" statusId="PARTY_ENABLED"/>
+    <Person partyId="REL_STU_002" firstName="Ravi" lastName="Kumar" gender="M"/>
+
+    <Party partyId="REL_STF_001" partyTypeId="PERSON" statusId="PARTY_ENABLED"/>
+    <Person partyId="REL_STF_001" firstName="Meera" lastName="Sharma" gender="F"/>
+
+    <Party partyId="REL_STF_002" partyTypeId="PERSON" statusId="PARTY_ENABLED"/>
+    <Person partyId="REL_STF_002" firstName="Arjun" lastName="Rao" gender="M"/>
+
+    <!-- Roles -->
+    <PartyRole partyId="REL_COLLEGE_001" roleTypeId="RM_COLLEGE"/>
+    <PartyRole partyId="REL_DEPT_CSE" roleTypeId="RM_DEPARTMENT"/>
+    <PartyRole partyId="REL_DEPT_MATH" roleTypeId="RM_DEPARTMENT"/>
+    <PartyRole partyId="REL_STU_001" roleTypeId="RM_STUDENT"/>
+    <PartyRole partyId="REL_STU_002" roleTypeId="RM_STUDENT"/>
+    <PartyRole partyId="REL_STF_001" roleTypeId="RM_TCH_STAFF"/>
+    <PartyRole partyId="REL_STF_002" roleTypeId="RM_TCH_STAFF"/>
+
+    <!-- Relationships -->
+    <PartyRelationship partyIdFrom="REL_DEPT_CSE" roleTypeIdFrom="RM_DEPARTMENT" partyIdTo="REL_COLLEGE_001" roleTypeIdTo="RM_COLLEGE" partyRelationshipTypeId="RM_DEPT_COLLEGE" fromDate="2024-01-01 00:00:00.0"/>
+    <PartyRelationship partyIdFrom="REL_DEPT_MATH" roleTypeIdFrom="RM_DEPARTMENT" partyIdTo="REL_COLLEGE_001" roleTypeIdTo="RM_COLLEGE" partyRelationshipTypeId="RM_DEPT_COLLEGE" fromDate="2024-01-01 00:00:01.0"/>
+
+    <PartyRelationship partyIdFrom="REL_STU_001" roleTypeIdFrom="RM_STUDENT" partyIdTo="REL_DEPT_CSE" roleTypeIdTo="RM_DEPARTMENT" partyRelationshipTypeId="RM_STUDENT_OF_DEPT" fromDate="2024-07-15 00:00:00.0"/>
+    <PartyRelationship partyIdFrom="REL_STU_002" roleTypeIdFrom="RM_STUDENT" partyIdTo="REL_DEPT_MATH" roleTypeIdTo="RM_DEPARTMENT" partyRelationshipTypeId="RM_STUDENT_OF_DEPT" fromDate="2024-07-15 00:00:01.0"/>
+
+    <PartyRelationship partyIdFrom="REL_STF_001" roleTypeIdFrom="RM_TCH_STAFF" partyIdTo="REL_DEPT_CSE" roleTypeIdTo="RM_DEPARTMENT" partyRelationshipTypeId="RM_STAFF_DEPT" fromDate="2023-06-10 00:00:00.0"/>
+    <PartyRelationship partyIdFrom="REL_STF_002" roleTypeIdFrom="RM_TCH_STAFF" partyIdTo="REL_DEPT_MATH" roleTypeIdTo="RM_DEPARTMENT" partyRelationshipTypeId="RM_STAFF_DEPT" fromDate="2023-06-10 00:00:01.0"/>
+
+    <!-- Contact mechs -->
+    <ContactMech contactMechId="CM_REL_COLLEGE_EMAIL" contactMechTypeId="EMAIL_ADDRESS" infoString="principal@greenfieldcollege.edu"/>
+    <PartyContactMech partyId="REL_COLLEGE_001" contactMechId="CM_REL_COLLEGE_EMAIL" fromDate="2024-01-02 09:00:00.0" allowSolicitation="Y"/>
+    <PartyContactMechPurpose partyId="REL_COLLEGE_001" contactMechId="CM_REL_COLLEGE_EMAIL" contactMechPurposeTypeId="PRIMARY_EMAIL" fromDate="2024-01-02 09:00:00.0"/>
+
+    <ContactMech contactMechId="CM_REL_STU1_EMAIL" contactMechTypeId="EMAIL_ADDRESS" infoString="ananya.singh@college.edu"/>
+    <PartyContactMech partyId="REL_STU_001" contactMechId="CM_REL_STU1_EMAIL" fromDate="2024-07-20 10:00:00.0" allowSolicitation="N"/>
+    <PartyContactMechPurpose partyId="REL_STU_001" contactMechId="CM_REL_STU1_EMAIL" contactMechPurposeTypeId="PRIMARY_EMAIL" fromDate="2024-07-20 10:00:00.0"/>
+
+    <ContactMech contactMechId="CM_REL_STF1_EMAIL" contactMechTypeId="EMAIL_ADDRESS" infoString="meera.sharma@college.edu"/>
+    <PartyContactMech partyId="REL_STF_001" contactMechId="CM_REL_STF1_EMAIL" fromDate="2023-06-15 11:00:00.0" allowSolicitation="Y"/>
+    <PartyContactMechPurpose partyId="REL_STF_001" contactMechId="CM_REL_STF1_EMAIL" contactMechPurposeTypeId="PRIMARY_EMAIL" fromDate="2023-06-15 11:00:00.0"/>
+
+    <ContactMech contactMechId="CM_REL_COLLEGE_PHONE" contactMechTypeId="TELECOM_NUMBER"/>
+    <TelecomNumber contactMechId="CM_REL_COLLEGE_PHONE" countryCode="91" areaCode="172" contactNumber="5001000"/>
+    <PartyContactMech partyId="REL_COLLEGE_001" contactMechId="CM_REL_COLLEGE_PHONE" fromDate="2024-01-02 09:10:00.0" allowSolicitation="Y"/>
+    <PartyContactMechPurpose partyId="REL_COLLEGE_001" contactMechId="CM_REL_COLLEGE_PHONE" contactMechPurposeTypeId="PRIMARY_PHONE" fromDate="2024-01-02 09:10:00.0"/>
+
+    <ContactMech contactMechId="CM_REL_STU1_PHONE" contactMechTypeId="TELECOM_NUMBER"/>
+    <TelecomNumber contactMechId="CM_REL_STU1_PHONE" countryCode="91" areaCode="11" contactNumber="601234567"/>
+    <PartyContactMech partyId="REL_STU_001" contactMechId="CM_REL_STU1_PHONE" fromDate="2024-07-20 10:05:00.0" allowSolicitation="N"/>
+    <PartyContactMechPurpose partyId="REL_STU_001" contactMechId="CM_REL_STU1_PHONE" contactMechPurposeTypeId="PHONE_MOBILE" fromDate="2024-07-20 10:05:00.0"/>
+
+    <ContactMech contactMechId="CM_REL_COLLEGE_ADDR" contactMechTypeId="POSTAL_ADDRESS"/>
+    <PostalAddress contactMechId="CM_REL_COLLEGE_ADDR" address1="Sector 12 Academic Road" city="Chandigarh" postalCode="160012" countryGeoId="IND"/>
+    <PartyContactMech partyId="REL_COLLEGE_001" contactMechId="CM_REL_COLLEGE_ADDR" fromDate="2024-01-02 09:20:00.0" allowSolicitation="Y"/>
+    <PartyContactMechPurpose partyId="REL_COLLEGE_001" contactMechId="CM_REL_COLLEGE_ADDR" contactMechPurposeTypeId="PRIMARY_LOCATION" fromDate="2024-01-02 09:20:00.0"/>
+</entity-engine-xml>
